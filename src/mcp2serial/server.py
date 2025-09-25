@@ -63,7 +63,7 @@ class Command:
 @dataclass
 class Config:
     """Configuration for MCP2Serial service."""
-    port: Optional[str] = None
+    port: Optional[str] = "LOOP_BACK"
     baud_rate: int = 115200
     timeout: float = 1.0
     read_timeout: float = 1.0
@@ -80,13 +80,16 @@ class Config:
         config_paths = [
             config_path,  # 首先检查指定的路径
             os.path.join(os.getcwd(), config_name),  # 当前工作目录
-            os.path.expanduser(f"~/.mcp2serial/{config_name}"),  # 用户主目录
+            os.path.expanduser(f"~/.mcp2serial/{config_name}"),  # 用户主目录（兼容旧版本）
         ]
         
         # 添加系统级目录
         if os.name == 'nt':  # Windows
-            config_paths.append(os.path.join(os.environ.get("ProgramData", "C:\\ProgramData"),
-                                           "mcp2serial", config_name))
+            config_paths.extend([
+                os.path.join(os.environ.get("ProgramData", "C:\\ProgramData"), "mcp2serial", config_name),
+                os.path.join(os.environ.get("LOCALAPPDATA", ""), "mcp2serial", config_name),
+                os.path.join(os.environ.get("APPDATA", ""), "mcp2serial", config_name),
+            ])
         else:  # Linux/Mac
             config_paths.append(f"/etc/mcp2serial/{config_name}")
 
@@ -125,7 +128,7 @@ class Config:
                     logger.warning(f"Error loading config from {path}: {e}")
                     continue
 
-        logger.info("No valid config file found, using defaults")
+        logger.info("No valid config file found, using built-in LOOP_BACK defaults")
         return Config()
 
 config = Config.load()

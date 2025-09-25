@@ -80,10 +80,13 @@ Claude Desktop 或 Cline
 ### 1. 安装
 
 #### Windows用户
-下载 [install.py](https://raw.githubusercontent.com/mcp2everything/mcp2serial/main/install.py) 
-```bash
-python install.py
-```
+1. 打开 PowerShell，切换到仓库目录。
+2. 执行 `./install_windows.ps1`（可传 `-Port`/`-BaudRate`/`-Venv` 参数）。脚本会：
+   - 创建/复用虚拟环境并安装本项目；
+   - 在 `%USERPROFILE%\.mcp2serial\config.yaml` 写入默认 LOOP_BACK 配置；
+   - 提示如何使用 `uv tool install` 或激活虚拟环境运行。
+3. 配合 Codex/Claude 时无需真实串口即可握手，后续再按需切换到实际端口。
+
 #### macOS用户
 ```bash
 # 下载安装脚本
