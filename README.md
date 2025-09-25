@@ -121,6 +121,34 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 主要依赖uv工具，所以当python和uv以及Claude或Cline安装好后就可以了。
 
+### 在 Codex CLI 中接入（Windows）
+在 `C:\Users\<you>\.codex\config.toml` 中添加：
+```toml
+[mcp_servers.mcp2serial]
+command = "C:\\Users\\<you>\\.local\\bin\\mcp2serial.exe"
+args = []
+```
+可选（使用 uvx 直接运行）：
+```toml
+[mcp_servers.mcp2serial]
+command = "C:\\Users\\<you>\\AppData\\Roaming\\Python\\Python311\\Scripts\\uvx.exe"
+args = ["mcp2serial"]
+```
+更新配置后在 Codex 终端执行 `reload-config`，再用 `list-tools` 验证。
+
+### 常见问题（Windows）
+- 首次握手慢/超时：默认已启用 `LOOP_BACK`，无需真实串口；若仍慢，确认没有旧版进程占用串口。
+- 找不到配置：脚本会在 `%USERPROFILE%\\.mcp2serial\\config.yaml` 生成默认配置；也支持下述查找顺序。
+
+### 配置文件查找顺序（Windows 优化）
+程序会按以下顺序查找 `config.yaml`：
+1. 启动参数指定的文件（`--config <name>` 会映射到 `<name>_config.yaml`，`--config default` 使用 `config.yaml`）
+2. 当前工作目录下的 `config.yaml`
+3. `%USERPROFILE%\\.mcp2serial\\config.yaml`
+4. `%PROGRAMDATA%\\mcp2serial\\config.yaml`
+5. `%LOCALAPPDATA%\\mcp2serial\\config.yaml`
+6. `%APPDATA%\\mcp2serial\\config.yaml`
+
 ### 基本配置
 在你的 MCP 客户端（如 Claude Desktop 或 Cline）配置文件中添加以下内容：
 注意：如果使用的自动安装那么会自动配置Calude Desktop无需此步。
