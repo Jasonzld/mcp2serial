@@ -39,17 +39,23 @@ MCP2Serial is a serial communication server based on the MCP service interface p
 
 ### Prepare
 Python>=3.11 
-Claude Desktop or Cline+Vscode
-
+Claude Desktop or Cline + VS Code
 
 ### Installation
 
-#### For Windows Users
-```bash
-# Download the installation script
-curl -O https://raw.githubusercontent.com/mcp2everything/mcp2serial/main/install.py
+#### For Windows Users (Fork Optimized)
+```powershell
+# In PowerShell, from the repo root
+./install_windows.ps1  # optional: -Port COM11 -BaudRate 115200 -Venv .venv
+```
+This script will:
+- Create (or reuse) a virtual environment and install this package
+- Write a default `%USERPROFILE%\.mcp2serial\config.yaml` (LOOP_BACK by default for instant handshake)
+- Print how to use `uv tool install` or activate the venv to run the server
 
-# Run the installation script
+If you prefer the original single-file installer, you can still use:
+```powershell
+curl -O https://raw.githubusercontent.com/mcp2everything/mcp2serial/main/install.py
 python install.py
 ```
 
@@ -71,16 +77,25 @@ curl -O https://raw.githubusercontent.com/mcp2everything/mcp2serial/main/install
 python3 install_ubuntu.py
 ```
 
-The installation script will automatically:
+The installation scripts will automatically:
 - ✅ Check system environment
 - ✅ Install required dependencies
 - ✅ Create default configuration file
 - ✅ Configure Claude Desktop (if installed)
 - ✅ Check serial devices
+- ✅ On Windows (this fork), use LOOP_BACK by default to avoid startup blocking
 
-### Configuration File Location
+### Configuration File Location (Windows-optimized)
 
-The configuration file (`config.yaml`) can be placed in different locations depending on your needs:
+The configuration file (`config.yaml`) can be placed in different locations depending on your needs. The program searches in the following order:
+1. CLI argument (`--config <name>` maps to `<name>_config.yaml`; `--config default` uses `config.yaml`)
+2. Current working directory (`./config.yaml`)
+3. `%USERPROFILE%\.mcp2serial\config.yaml`
+4. `%PROGRAMDATA%\mcp2serial\config.yaml`
+5. `%LOCALAPPDATA%\mcp2serial\config.yaml`
+6. `%APPDATA%\mcp2serial\config.yaml`
+
+Details:
 
 #### 1. Current Working Directory (For Development)
 - Path: `./config.yaml`
@@ -152,35 +167,20 @@ commands:
 ```
 
 
-3.MCP json Configuration
-Add the following to your MCP client (like Claude Desktop or Cline) configuration file, making sure to update the path to your actual installation path:
-
-```json
-{
-    "mcpServers": {
-        "mcp2serial": {
-            "command": "uvx",
-            "args": ["mcp2serial"]
-        }
-    }
-}
+### Integrate with Codex CLI (Windows)
+Point to the local tool executable installed via `uv tool install`:
+```toml
+[mcp_servers.mcp2serial]
+command = "C:\\Users\\<you>\\.local\\bin\\mcp2serial.exe"
+args = []
 ```
-if you want to develop locally, you can use the following configuration:
-```json
-{
-    "mcpServers": {
-        "mcp2serial": {
-            "command": "uv",
-            "args": [
-                "--directory",
-                "your project path/mcp2serial",  // ex: "C:/Users/Administrator/Documents/develop/my-mcp-server/mcp2serial"
-                "run",
-                "mcp2serial"
-            ]
-        }
-    }
-}
+Alternative (run via `uvx`):
+```toml
+[mcp_servers.mcp2serial]
+command = "C:\\Users\\<you>\\AppData\\Roaming\\Python\\Python311\\Scripts\\uvx.exe"
+args = ["mcp2serial"]
 ```
+After editing, run `reload-config` in Codex and verify with `list-tools`.
 
 > **Important Notes:**
 > 1. Use absolute paths only
@@ -191,6 +191,10 @@ if you want to develop locally, you can use the following configuration:
 
 4. launch your client(claude desktop or cline):
 
+
+### Troubleshooting (Windows)
+- Slow or timed-out handshake: LOOP_BACK is enabled by default, so no physical COM port is required. If it still stalls, check that no lingering process holds the port.
+- Missing config: the Windows installer writes `%USERPROFILE%\.mcp2serial\config.yaml`; see the search order above.
 
 ## Interacting with Claude
 
