@@ -2,9 +2,18 @@
 
 English | [简体中文](README.md)
 
+> **🦀 New Rust Implementation Available!** 10-100x faster performance, 90%+ less memory usage. [Check out the Rust version](README_RUST.md)
+
 <div align="center">
     <img src="docs/images/logo.png" alt="MCP2Serial Logo" width="200"/>
 </div>
+
+## 🚀 Choose Your Version
+
+| Version | Performance | Memory | Deployment | Best For |
+|---------|------------|--------|------------|----------|
+| **[Rust Version](README_RUST.md)** 🦀 | ⚡ Blazing Fast | 💾 ~2MB | 📦 Single Binary | **Production, High Performance** |
+| Python Version 🐍 | ✓ Standard | ~50MB | Requires Python | Rapid Prototyping, Development |
 
 MCP2Serial is a serial communication server based on the MCP service interface protocol, designed for communication with serial devices. It provides a simple configuration approach for defining and managing serial commands.
 

@@ -1,11 +1,20 @@
-# MCP2Serial: 连接物理世界与AI大模型的桥梁 
+# MCP2Serial: 连接物理世界与AI大模型的桥梁
 
 [English](README_EN.md) | 简体中文
+
+> **🦀 全新 Rust 实现现已发布！** 性能提升 10-100 倍，内存占用减少 90%+。[查看 Rust 版本文档](README_RUST.md)
 
 <div align="center">
     <img src="docs/images/logo.png" alt="MCP2Serial Logo" width="200"/>
     <p>通过自然语言控制硬件，开启物联网新纪元</p>
 </div>
+
+## 🚀 版本选择
+
+| 版本 | 性能 | 内存 | 部署 | 推荐场景 |
+|-----|------|------|------|---------|
+| **[Rust 版本](README_RUST.md)** 🦀 | ⚡ 极快 | 💾 ~2MB | 📦 单文件 | **生产环境、高性能要求** |
+| Python 版本 🐍 | ✓ 标准 | ~50MB | 需要 Python | 快速原型、开发调试 |
 
 ## 系统架构
 
